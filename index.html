@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>N&amp;H Budget</title>
+<meta name="theme-color" content="#0B0E10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="N&amp;H Budget">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root{ --bg:#0B0E10; --nick:#39D6C4; --han:#F06CA0; --green:#4FD37B; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);overflow:hidden}
+  #frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+
+  /* Loading screen. Fixed timer then fade - never waits on onload or a
+     postMessage, because the Apps Script iframe does not reliably fire either. */
+  #boot{position:fixed;inset:0;z-index:10;background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;transition:opacity .45s ease;font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+  #boot.gone{opacity:0;pointer-events:none}
+  .mark{width:86px;height:86px}
+  .mark circle{fill:none;stroke-width:9;stroke-linecap:round}
+  .t{stroke:var(--nick);animation:spin 1.5s linear infinite;transform-origin:50% 50%}
+  .h{stroke:var(--han);animation:spin 1.5s linear infinite reverse;transform-origin:50% 50%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .word{font-weight:700;font-size:15px;letter-spacing:.22em;color:#8A959D}
+  .build{position:fixed;right:8px;bottom:6px;z-index:11;font:600 9px/1 ui-monospace,monospace;
+    color:#2C343A;letter-spacing:.08em;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){ .t,.h{animation:none} }
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="t" cx="50" cy="50" r="38" stroke-dasharray="120 120"/>
+    <circle class="h" cx="50" cy="50" r="26" stroke-dasharray="70 94"/>
+  </svg>
+  <div class="word">N&amp;H BUDGET</div>
+</div>
+
+<iframe id="frame"
+  src="https://script.google.com/macros/s/AKfycbxwGUT9U2go2Fesoh3C7WeDYSaEzElg1gDPZwOErK49XcVS7BCB4ceNow6Qql9E0P5qtQ/exec"
+  allow="clipboard-read; clipboard-write"
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<div class="build">W-1.0.0</div>
+
+<script>
+  // Fixed timer, then fade. See the note in the stylesheet.
+  setTimeout(function(){ document.getElementById('boot').classList.add('gone'); }, 2600);
+
+  // Icons only - index.html is never cached, or GitHub uploads appear to do nothing.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+</script>
+</body>
+</html>
